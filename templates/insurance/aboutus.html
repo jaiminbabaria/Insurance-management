@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://unpkg.com/bs-brain@2.0.2/components/abouts/about-4/assets/css/about-4.css">
+
+    <style media="screen">
+      
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .jumbotron {
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s;
+        }
+
+        .jumbotron h1 {
+            text-align: center;
+        }
+
+        .alert {
+            margin: 0px;
+            padding: 10px 0;
+            background-color: #28a745;
+            color: #ffffff;
+            text-align: center;
+            border-radius: 5px;
+            animation: slideDown 1s;
+        }
+
+        .lead {
+            font-size: 18px;
+            color: #555555;
+        }
+
+        .my-4 {
+            width: 50px;
+            border: 0;
+            height: 2px;
+            background: #007BFF;
+            margin: 20px auto;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <title>About Us</title>
+</head>
+
+<body>
+    {% include "insurance/navbar.html" %}
+    <br>
+    <!-- About 4 - Bootstrap Brain Component -->
+<section class="py-3 py-md-5 py-xl-8">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-10 col-lg-8">
+        <h3 class="fs-5 mb-2 text-secondary text-uppercase">About</h3>
+        <h2 class="display-5 mb-4">Committed to simplicity and reliability, we make insurance easy. Our goal is to provide accessible solutions for seamless insurance management.</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row gy-3 gy-md-4 gy-lg-0">
+
+
+      <div class="col-4 col-lg-4">
+        <div class="card bg-light p-3 m-0">
+          <div class="row gy-3 gy-md-0 align-items-md-center">
+            {% comment %} <div class="col-md-5">
+              <img src="/static/image/manav.jpg" class="img-fluid rounded-start" alt="Why Choose Us?">
+            </div> {% endcomment %}
+            <div class="col-md-7">
+              <div class="card-body p-0">
+                <h2 class="card-title h4 mb-3">Jaimin Babariya</h2>
+                <p class="card-text">Jaimin Babariya: Computer Engineering graduate adept in full-stack development. Proficient in C++, Java, committed to innovative problem-solving.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-4 col-lg-4">
+        <div class="card bg-light p-3 m-0">
+          <div class="row gy-3 gy-md-0 align-items-md-center">
+            {% comment %} <div class="col-md-5">
+              <img src="/static/image/manav.jpg" class="img-fluid rounded-start" alt="Why Choose Us?">
+            </div> {% endcomment %}
+            <div class="col-md-7">
+              <div class="card-body p-0">
+                <h2 class="card-title h4 mb-3">Shruvi Shah</h2>
+                <p class="card-text">Shruvi Shah: Computer Engineering graduate adept in full-stack development. Proficient in C++, Java, committed to innovative problem-solving.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-4 col-lg-4">
+        <div class="card bg-light p-3 m-0">
+          <div class="row gy-3 gy-md-0 align-items-md-center">
+            {% comment %} <div class="col-md-5">
+              <img src="/static/image/manav.jpg" class="img-fluid rounded-start" alt="Why Choose Us?">
+            </div> {% endcomment %}
+            <div class="col-md-7">
+              <div class="card-body p-0">
+                <h2 class="card-title h4 mb-3">Manav Takoliya</h2>
+                <p class="card-text">Manav Takoliya: Computer Engineering graduate adept in full-stack development. Proficient in C++, Java, committed to innovative problem-solving.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-12 col-lg-6">
+        <div class="card bg-light p-3 m-0">
+          <div class="row gy-3 gy-md-0 align-items-md-center">
+            <div class="col-md-5">
+              <img src="./assets/img/about-img-1.jpg" class="img-fluid rounded-start" alt="Visionary Team">
+            </div>
+            <div class="col-md-7">
+              <div class="card-body p-0">
+                <h2 class="card-title h4 mb-3">Visionary Team</h2>
+                <p class="card-text lead">With a team of visionary engineers, developers, and creative minds, we embark on a journey to transform complex challenges into ingenious technological solutions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</section>
+
+    {% include "insurance/footer.html" %}
+</body>
+
+</html>

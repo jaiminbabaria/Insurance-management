@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+  <link href="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <title></title>
+    <style>
+      h6 {
+        font-size: 30px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      
+      .log-form {
+        max-width: 300px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background: #f9f9f9;
+      }
+      
+      .log-form h2 {
+        text-align: center;
+      }
+      
+      .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-bottom: 10px;
+      }
+      
+      .btn.btn-primary {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #007BFF;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+      
+      .btn.btn-primary:hover {
+        background-color: #28A745;
+      }
+      
+      /* Add animation to the button */
+      .btn.btn-primary {
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .btn.btn-primary::after {
+        content: "";
+        background: rgba(255, 255, 255, 0.5);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        transition: transform 1.5s ease-out;
+        pointer-events: none;
+      }
+      
+      .btn.btn-primary:hover::after {
+        transform: translate(-40%, -40%) scale(2);
+      }
+      </style>
+  </head>
+  <body>
+    {% include "insurance/navbar.html" %}
+
+
+
+<div class="log-form">
+  <h2 class="text-center">ENTER LOGIN DETAILS</h2><br>
+  <form method="post">
+   {% csrf_token %}
+     {% render_field form.username class="form-control" placeholder="Username" %}
+     <br>
+    {% render_field form.password class="form-control" placeholder="Password" %}
+    <br>
+    <button type="submit"  class="btn btn-primary text-center">Login</button>
+    
+  </form>
+</div><!--end log form -->
+
+
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br>
+{% include "insurance/footer.html" %}
+  </body>
+</html>

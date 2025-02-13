@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .panel-primary>.panel-heading {
+            color: #fff;
+            background-color: #663a30;
+            border-color: #663a30;
+          }
+        form {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s;
+        }
+
+        h3 {
+            text-align: center;
+            color: #ff0000;
+            font-size: 32px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            animation: slideDown 1s;
+        }
+
+        .form-group label {
+            color: #333333;
+            font-weight: bold;
+        }
+
+        .form-control {
+            margin-bottom: 20px;
+            animation: slideUp 1s;
+        }
+
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: #ffffff;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    {% include "insurance/navbar.html" %}
+    <br><br>
+    <form method="POST" autocomplete="off" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="username">Username</label>
+                {% render_field userForm.username|attr:'required:true' class="form-control" placeholder="Username" %}
+            </div>
+            <div class="form-group col-md-6">
+                <label for="inputPassword4">Password</label>
+                {% render_field userForm.password|attr:'required:true' class="form-control" placeholder="Password" %}
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="first_name">First Name</label>
+                {% render_field userForm.first_name|attr:'required:true' class="form-control" placeholder="First Name" %}
+            </div>
+            <div class="form-group col-md-6">
+                <label for="last_name">Last Name</label>
+                {% render_field userForm.last_name|attr:'required:true' class="form-control" placeholder="Last Name" %}
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="mobile">Mobile</label>
+                {% render_field customerForm.mobile|attr:'required:true' class="form-control" placeholder="Mobile" %}
+            </div>
+            <div class="form-group col-md-6">
+                <label for="address">Address</label>
+                {% render_field customerForm.address|attr:'required:true' class="form-control" placeholder="Address" %}
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-12">
+                <label for="profile_pic">Profile Picture</label>
+                {% render_field customerForm.profile_pic|attr:'required:true' class="form-control" placeholder="" %}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Sign Up</button>
+    </form>
+    <br><br>
+    {% include "insurance/footer.html" %}
+</body>
+
+</html>

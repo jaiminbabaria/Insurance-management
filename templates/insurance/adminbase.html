@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+  <link href="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
+
+  <style media="screen">
+
+    h6 {
+      font-size: 30px;
+      text-align: center;
+      margin-bottom: 20px;
+  }
+    a {
+      color: #ffffff;
+      text-decoration: none;
+      background-color: transparent;
+  }
+    a:link {
+      text-decoration: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Gill Sans", sans-serif;;
+    }
+
+    .header {
+      position: fixed;
+      background: black;
+      padding: 20px;
+      width: 100%;
+      z-index: 1;
+    }
+
+    .left_area h3 {
+      color: #fff;
+      margin: 0px;
+      text-transform: uppercase;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .left_area span {
+      color: #19B3D3;
+    }
+
+    .logout_btn {
+      padding: 5px;
+      background: #663a30;
+      text-decoration: none;
+      float: right;
+      margin-top: -30px;
+      margin-right: 40px;
+      border-radius: 2px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      transition: 0.5s;
+
+    }
+
+ 
+
+    .logout_btn:hover {
+      background: #663a30;
+    }
+
+    .sidebar {
+      background: black;
+      margin-top: 70px;
+      padding-top: 30px;
+      position: fixed;
+      left: 0;
+      width: 250px;
+      height: 100%;
+      transition: 0.5s;
+      transition-property: left;
+    }
+
+    .sidebar .profile_image {
+      width: 100px;
+      height: 100px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar h4 {
+      color: #ccc;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      color: #fff;
+      display: block;
+      width: 100%;
+      line-height: 60px;
+      text-decoration: none;
+      padding-left: 40px;
+      box-sizing: border-box;
+      transition: 0.5s;
+
+    }
+
+    .sidebar a:hover {
+      background: #663a30;
+    }
+
+    .sidebar i {
+      padding-right: 10px;
+    }
+
+    label #sidebar_btn {
+      z-index: 1;
+      color: #fff;
+      position: fixed;
+      cursor: pointer;
+      left: 300px;
+      padding-left: 30px;
+      font-size: 20px;
+      margin: 5px 0;
+      transition: 0.5s;
+      transition-property: color;
+      margin-top: 17px;
+    }
+
+    label #sidebar_btn:hover {
+      color: #663a30;
+    }
+
+    #check:checked~.sidebar {
+      left: -190px;
+    }
+
+    #check:checked~.sidebar a span {
+      display: none;
+    }
+
+    #check:checked~.sidebar a {
+      font-size: 20px;
+      margin-left: 170px;
+      width: 80px;
+    }
+
+    .content {
+      margin-left: 250px;
+      background: url(background.png) no-repeat;
+      background-position: center;
+      background-size: cover;
+      height: 100vh;
+      transition: 0.5s;
+    }
+
+
+    #check:checked~.content {
+      margin-left: 60px;
+    }
+
+    #check {
+      display: none;
+    }
+  </style>
+
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+</head>
+
+<body>
+
+  <input type="checkbox" id="check">
+
+  <nav class="navbar navbar-expand-md  navbar-dark fixed-top" style="background-color: #000000;">
+    <a style="color: #ffffff;text-decoration: none; " href="/"><font face = "Arial" size =" 5">Insurance Management System</font><br /></a>  
+      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+        <div class="navbar-nav">
+          <p style="
+          padding-left: 15px;
+      "  class="nav-item nav-link active"></p>
+
+          <a href="/admin-dashboard" class="nav-item nav-link">Dashboard</a>
+          <a href="/admin-view-customer" class="nav-item nav-link">Customer</a>
+          <a href="/admin-category" class="nav-item nav-link">Category</a>
+          <a href="/admin-policy" class="nav-item nav-link">Policy</a>
+          <a href="/admin-question" class="nav-item nav-link">Questions</a>
+
+
+        </div>
+
+        <div class="navbar-nav">
+          <a href="/logout" class="nav-item nav-link">Logout</a>      
+        </div>
+
+      </div>
+    </nav>
+
+  {% comment %} <nav class="navbar header navbar-expand-lg">
+    <a class="navbar-brand" href="/admin-dashboard">Insurance Management</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="/admin-dashboard">Home <span class="sr-only">(current)</span></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin-view-customer">Customer</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin-category">Category</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin-policy">Policy</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin-question">Questions</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/logout">Logout</a>
+        </li>
+
+       
+    
+    </div>
+  </nav> {% endcomment %}
+
+  {% comment %} <!--header area start-->
+  <header style="padding-top: 0px;">
+    <label for="check">
+      <i style=""class="fas fa-bars" id="sidebar_btn"></i>
+    </label>
+    <div class="left_area">
+      <h3>Insurance Management</h3>
+    </div>
+    <div class="right_area">
+      <a href="/logout" class="logout_btn">Logout</a>
+    </div>
+  </header> {% endcomment %}
+
+
+  <!--header area end-->
+  {% comment %} <!--sidebar start-->
+  <div class="sidebar" style="
+    margin-top: 50px;
+">
+    <center>
+
+      <img src="{% static "image/admin.png" %}" class="profile_image" alt="">
+      <h4>Admin</h4>
+
+    </center>
+
+    <a href="/admin-dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a href="/admin-view-customer"><i class="fas fa-users"></i><span>Customer</span></a>
+    <a href="/admin-category"><i class="fas fa-list-alt"></i><span>Category</span></a>
+    <a href="/admin-policy"><i class="fab fa-product-hunt"></i><span>Policy</span></a>
+    <a href="/admin-question"><i class="fas fa-question-circle"></i><span>Questions</span></a>
+    
+
+
+  </div>
+  <!--sidebar end--> {% endcomment %}
+
+
+  <!--content start-->
+  <div class="">
+    <br><br><br><br><br>
+    {% block content %}
+
+    {% endblock content %}
+
+
+    <br><br><br>
+ 
+  </div>
+  <!--content end-->
+</body>
+
+</html>

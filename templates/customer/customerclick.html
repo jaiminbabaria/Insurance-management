@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <style media="screen">
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .panel-primary>.panel-heading {
+      color: #fff;
+      background-color: #663a30;
+      border-color: #663a30;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    .jumbotron {
+      margin-top: 0px;
+      margin-bottom: 0px;
+      padding: 50px 20px;
+      background-color: #ffffff;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: fadeIn 1s;
+    }
+
+    .jumbotron h1 {
+      margin-bottom: 20px;
+      font-size: 36px;
+      color: #333333;
+    }
+
+    .lead {
+      font-size: 20px;
+      color: #555555;
+    }
+
+    .my-4 {
+      width: 50px;
+      border: 0;
+      height: 2px;
+      background: #007BFF;
+      margin: 20px auto;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007BFF;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+  </style>
+
+</head>
+
+<body>
+  {% include "insurance/navbar.html" %}
+  
+  <div class="jumbotron text-center mt-5">
+    <h1 class="display-4" style="animation: fadeIn 1s;">Hello, Customer</h1>
+    <p class="lead" style="animation: fadeIn 1s;">Welcome to Insurance Management System</p>
+    <hr class="my-4" style="animation: fadeIn 1s;">
+    <p style="animation: fadeIn 1s;">You can access various features after Login.</p>
+    <p class="lead" style="animation: fadeIn 1s;">
+      <a class="btn btn-primary btn-lg" href="customersignup" role="button">Create Your Account</a>
+      <a class="btn btn-primary btn-lg" href="customerlogin" role="button">Login</a>
+    </p>
+    <br><br><br>
+  </div>
+
+  {% include "insurance/footer.html" %}
+</body>
+
+</html>
